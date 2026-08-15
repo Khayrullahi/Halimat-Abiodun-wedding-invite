@@ -1,0 +1,554 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Halimat &amp; Abiodun — December 12, 2026</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,400;1,9..144,500&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --cream:#F6EFE4;
+    --cream-deep:#EFE4D3;
+    --brown:#3C2A1E;
+    --brown-soft:#6B5240;
+    --blush:#E4B9B2;
+    --blush-deep:#D69C93;
+    --tan:#A9825A;
+    --line: rgba(60,42,30,0.18);
+  }
+  *{box-sizing:border-box; margin:0; padding:0;}
+  html{scroll-behavior:smooth;}
+  body{
+    background:var(--cream);
+    color:var(--brown);
+    font-family:'Jost', sans-serif;
+    font-weight:300;
+    line-height:1.6;
+    overflow-x:hidden;
+  }
+  ::selection{ background:var(--blush); color:var(--brown); }
+  .display{ font-family:'Fraunces', serif; }
+  a{ color:inherit; }
+  .ph{ display:inline; border-bottom:1px dashed var(--tan); }
+
+  section{ padding: 9vh 6vw; }
+  .wrap{ max-width:920px; margin:0 auto; }
+  .center{ text-align:center; }
+
+  .eyebrow{
+    font-size:0.72rem;
+    letter-spacing:0.38em;
+    text-transform:uppercase;
+    color:var(--tan);
+    font-weight:400;
+  }
+  .sec-head{ margin-bottom:4rem; }
+  .sec-head .eyebrow{ margin-bottom:1rem; }
+  .sec-head h2{
+    font-family:'Fraunces', serif;
+    font-weight:400;
+    font-style:italic;
+    font-size:clamp(2rem, 4.5vw, 3rem);
+    color:var(--brown);
+  }
+  .rsvp-contact{
+    margin-top:1.5rem;
+    font-family:'Jost', sans-serif;
+    font-size:0.92rem;
+    font-weight:300;
+    color:var(--brown-soft);
+    line-height:1.9;
+  }
+  .rsvp-contact .who{
+    display:block;
+  }
+  .rsvp-contact .who strong{
+    font-weight:400;
+    color:var(--brown);
+    letter-spacing:0.01em;
+  }
+  .rsvp-contact .links{
+    display:inline-flex;
+    align-items:center;
+    gap:0.7rem;
+  }
+  .rsvp-contact a{
+    color:var(--brown);
+    font-weight:400;
+    letter-spacing:0.03em;
+    border-bottom:1px solid var(--tan);
+    padding-bottom:1px;
+    transition: color 0.2s ease, border-color 0.2s ease;
+  }
+  .rsvp-contact a:hover{ color:var(--blush-deep); border-color:var(--blush-deep); }
+  .rsvp-contact .sep{ color:var(--tan); font-size:0.8em; }
+
+  .monogram{
+    width:104px; height:104px;
+    border:1px solid var(--tan);
+    border-radius:50%;
+    display:flex; align-items:center; justify-content:center;
+    margin:0 auto 2.6rem;
+  }
+  .monogram span{
+    font-family:'Fraunces', serif;
+    font-style:italic;
+    font-weight:400;
+    font-size:1.9rem;
+    color:var(--brown-soft);
+  }
+
+  @keyframes fadeUp{ from{ opacity:0; transform:translateY(16px);} to{ opacity:1; transform:translateY(0);} }
+  @keyframes fadeIn{ to{ opacity:0.6; } }
+
+  /* ---------- HERO ---------- */
+  .hero{
+    min-height:100svh;
+    display:flex; flex-direction:column; align-items:center; justify-content:center;
+    text-align:center; padding:8vh 6vw; position:relative;
+    background: radial-gradient(ellipse 70% 55% at 50% 30%, var(--cream) 0%, var(--cream-deep) 100%);
+  }
+  .hero .monogram{ opacity:0; animation: fadeUp 1s ease forwards 0.1s; }
+  .hero .eyebrow{ margin-bottom:1.4rem; opacity:0; animation: fadeUp 1s ease forwards 0.3s; }
+  .yoruba-greeting{
+    font-family:'Fraunces', serif; font-style:italic; font-weight:400;
+    font-size:1.1rem; color:var(--blush-deep);
+    margin-bottom:0.7rem;
+    opacity:0; animation: fadeUp 1s ease forwards 0.15s;
+  }
+  .hero h1{
+    font-size: clamp(2.6rem, 8vw, 6rem);
+    font-weight:600; line-height:1.05; letter-spacing:-0.01em;
+    opacity:0; animation: fadeUp 1.1s ease forwards 0.45s;
+  }
+  .hero h1 em{
+    font-style:italic; font-weight:500; color:var(--blush-deep);
+    display:inline-block; margin:0 0.15em;
+  }
+  .hero-date{
+    margin-top:2rem; font-size:0.95rem; letter-spacing:0.22em; text-transform:uppercase;
+    color:var(--brown-soft); display:flex; align-items:center; justify-content:center; gap:0.9rem;
+    flex-wrap:wrap; opacity:0; animation: fadeUp 1s ease forwards 0.65s;
+  }
+  .hero-date .dot{ width:4px; height:4px; border-radius:50%; background:var(--tan); }
+  .hero-loc{
+    margin-top:0.6rem; font-size:0.85rem; color:var(--brown-soft);
+    opacity:0; animation: fadeUp 1s ease forwards 0.8s;
+  }
+  .scroll-cue{
+    position:absolute; bottom:6vh; left:50%; transform:translateX(-50%);
+    width:1px; height:46px;
+    background:linear-gradient(to bottom, transparent, var(--tan) 40%, transparent);
+    opacity:0; animation: fadeIn 1s ease forwards 1.2s;
+  }
+
+  /* ---------- COUNTDOWN ---------- */
+  .countdown-section{ padding:5vh 6vw 9vh; display:flex; justify-content:center; }
+  .countdown{ display:flex; gap:clamp(1.2rem,4vw,3.2rem); text-align:center; }
+  .countdown .unit{ min-width:64px; }
+  .countdown .num{
+    font-family:'Fraunces', serif; font-weight:400;
+    font-size:clamp(1.8rem,4vw,2.6rem); color:var(--brown);
+    font-variant-numeric: tabular-nums;
+  }
+  .countdown .lab{
+    font-size:0.65rem; letter-spacing:0.24em; text-transform:uppercase; color:var(--tan); margin-top:0.4rem;
+  }
+  .countdown .sep{
+    font-family:'Fraunces', serif; font-style:italic; font-size:1.6rem;
+    color:var(--line); align-self:flex-start; margin-top:0.3rem;
+  }
+
+  /* ---------- DIVIDER ---------- */
+  .divider{ display:flex; align-items:center; justify-content:center; gap:1rem; padding:0 6vw; }
+  .divider .line{ flex:1; max-width:120px; height:1px; background:var(--line); }
+  .divider .mark{ font-family:'Fraunces', serif; font-style:italic; color:var(--tan); font-size:1.1rem; }
+
+  /* ---------- ADIRE-INSPIRED PATTERN STRIP ---------- */
+  .adire-strip{
+    height:22px;
+    background-image:
+      radial-gradient(circle at 10px 11px, var(--tan) 2px, transparent 2.4px),
+      radial-gradient(circle at 10px 11px, transparent 6px, var(--cream) 6.3px);
+    background-size:20px 22px;
+    background-position:center;
+    opacity:0.55;
+  }
+
+  /* ---------- PROVERB ---------- */
+  .proverb-section{ padding:6vh 6vw; }
+  .proverb-section .eyebrow{ margin-bottom:1.3rem; }
+  .proverb-yo{
+    font-family:'Fraunces', serif; font-style:italic; font-weight:400;
+    font-size:clamp(1.25rem, 3.2vw, 1.7rem); color:var(--brown);
+    max-width:36ch; margin:0 auto 0.9rem;
+    line-height:1.5;
+  }
+  .proverb-en{
+    font-size:0.94rem; color:var(--brown-soft);
+    max-width:38ch; margin:0 auto 0.9rem; line-height:1.7;
+  }
+  .proverb-note{
+    font-size:0.68rem; letter-spacing:0.22em; text-transform:uppercase; color:var(--tan);
+  }
+
+  /* ---------- OUR STORY ---------- */
+  .story .wrap{ max-width:760px; }
+  .timeline{ position:relative; }
+  .thread-svg{ position:absolute; left:24px; top:0; bottom:0; width:2px; height:100%; }
+  .thread-svg path{
+    fill:none; stroke:var(--blush-deep); stroke-width:1.5;
+    stroke-dasharray:1400; stroke-dashoffset:1400;
+    animation:draw 2.4s ease forwards;
+    animation-timeline: view();
+    animation-range: entry 0% cover 60%;
+  }
+  @keyframes draw{ to{ stroke-dashoffset:0; } }
+  .moment{ position:relative; padding-left:64px; margin-bottom:3.4rem; }
+  .moment:last-child{ margin-bottom:0; }
+  .moment::before{
+    content:''; position:absolute; left:18px; top:6px;
+    width:13px; height:13px; border-radius:50%; background:var(--cream);
+    border:2px solid var(--blush-deep);
+  }
+  .moment .m-eyebrow{ font-size:0.7rem; letter-spacing:0.24em; text-transform:uppercase; color:var(--tan); }
+  .moment h3{ font-family:'Fraunces', serif; font-style:italic; font-weight:400; font-size:1.5rem; margin:0.4rem 0 0.6rem; }
+  .moment p{ color:var(--brown-soft); font-size:0.96rem; max-width:52ch; }
+
+  /* ---------- DETAILS ---------- */
+  .details{ background:var(--cream-deep); }
+  .detail-grid{ display:grid; grid-template-columns:1fr 1fr; gap:1.25rem; }
+  .d-card{ background:var(--cream); border:1px solid var(--line); padding:2.4rem 2rem; }
+  .d-card .eyebrow{ margin-bottom:0.9rem; }
+  .d-card h3{ font-family:'Fraunces', serif; font-style:italic; font-weight:400; font-size:1.5rem; margin-bottom:0.6rem; }
+  .d-card p{ color:var(--brown-soft); font-size:0.94rem; }
+  .d-card.full{ grid-column:1 / -1; text-align:center; }
+  .dress-chip{
+    display:inline-block; margin-top:0.9rem; padding:0.45rem 1.2rem;
+    border:1px solid var(--tan); border-radius:999px; font-size:0.82rem; letter-spacing:0.06em;
+  }
+
+  /* ---------- RSVP ---------- */
+  .rsvp-card{
+    background:var(--cream); border:1px solid var(--line); padding:3.4rem 2.2rem;
+    max-width:520px; margin:0 auto; text-align:center;
+  }
+  .rsvp-lead{
+    font-size:1rem; color:var(--brown-soft); margin-bottom:2rem; line-height:1.7;
+  }
+  .rsvp-btn{
+    display:inline-block; padding:1rem 2.6rem; background:var(--brown); color:var(--cream);
+    font-family:'Jost', sans-serif; font-size:0.85rem; letter-spacing:0.18em; text-transform:uppercase;
+    border:1px solid var(--brown); transition:all 0.2s ease;
+  }
+  .rsvp-btn:hover{ background:transparent; color:var(--brown); }
+
+  /* ---------- REGISTRY ---------- */
+  .registry{ background:var(--cream-deep); }
+  .reg-grid{ display:grid; grid-template-columns:repeat(3,1fr); gap:1.25rem; }
+  .reg-card{ background:var(--cream); border:1px solid var(--line); padding:2.2rem 1.5rem; text-align:center; transition:transform 0.2s ease; }
+  .reg-card:hover{ transform:translateY(-4px); }
+  .reg-card h3{ font-family:'Fraunces', serif; font-style:italic; font-weight:400; font-size:1.15rem; margin-bottom:0.4rem; }
+  .reg-card p{ font-size:0.85rem; color:var(--brown-soft); margin-bottom:1.1rem; }
+  .reg-card a.btn{ display:inline-block; font-size:0.72rem; letter-spacing:0.14em; text-transform:uppercase; border-bottom:1px solid var(--brown); padding-bottom:2px; }
+
+  /* ---------- FOOTER ---------- */
+  footer{ text-align:center; padding:8vh 6vw 6vh; }
+  footer .monogram{ margin:0 auto 1.6rem; width:76px; height:76px; }
+  footer .monogram span{ font-size:1.35rem; }
+  footer p.line1{ font-family:'Fraunces', serif; font-style:italic; font-weight:400; font-size:1.2rem; color:var(--brown-soft); }
+  footer p.line2{ margin-top:0.5rem; font-size:0.72rem; letter-spacing:0.24em; text-transform:uppercase; color:var(--tan); }
+
+  @media (max-width:720px){
+    .detail-grid{ grid-template-columns:1fr; }
+    .reg-grid{ grid-template-columns:1fr; }
+    .countdown{ gap:1rem; }
+    .countdown .unit{ min-width:52px; }
+  }
+
+  @media (prefers-reduced-motion: reduce){
+    *{ animation-duration:0.01ms !important; animation-iteration-count:1 !important; transition:none !important; }
+    .hero .monogram, .hero .eyebrow, .hero h1, .hero-date, .hero-loc, .scroll-cue{ opacity:1; transform:none; }
+  }
+
+  :focus-visible{ outline:2px solid var(--brown); outline-offset:3px; }
+
+  /* ---------- ENVELOPE COVER ---------- */
+  body.locked{ overflow:hidden; height:100svh; }
+  .cover{
+    position:fixed; inset:0; z-index:200;
+    display:flex; align-items:center; justify-content:center;
+    background: radial-gradient(ellipse 70% 55% at 50% 30%, var(--cream) 0%, var(--cream-deep) 100%);
+    transition: opacity 0.7s ease 0.5s, visibility 0.7s ease 0.5s;
+  }
+  .cover.opened{ opacity:0; visibility:hidden; pointer-events:none; }
+
+  .env-wrap{
+    position:relative;
+    width:min(84vw, 340px);
+    height:min(calc(84vw * 0.66), 226px);
+    max-width:340px;
+    aspect-ratio: 340 / 226;
+    cursor:pointer;
+  }
+  .env-stage{
+    position:relative; width:100%; height:100%;
+    perspective:1400px;
+  }
+
+  /* envelope body */
+  .env-back{
+    position:absolute; inset:0;
+    background: var(--cream);
+    border:1px solid var(--tan);
+    box-shadow: 0 18px 40px rgba(60,42,30,0.14);
+    z-index:1;
+  }
+  .env-back::before{
+    content:''; position:absolute; inset:8px; border:1px solid rgba(169,130,90,0.35);
+  }
+
+  /* the letter that slides out */
+  .env-letter{
+    position:absolute; left:6%; right:6%; top:8%;
+    height:84%;
+    background:var(--cream);
+    border:1px solid var(--tan);
+    box-shadow: 0 10px 24px rgba(60,42,30,0.1);
+    display:flex; flex-direction:column; align-items:center; justify-content:center;
+    text-align:center; padding:1rem;
+    z-index:2;
+    transform: translateY(6%) scale(0.94) rotate(-2.5deg);
+    transition: transform 1.15s cubic-bezier(.22,1.28,.36,1) 0.65s, box-shadow 1.15s ease 0.65s;
+  }
+  .env-letter .monogram{ width:64px; height:64px; margin-bottom:0.9rem; animation:none; opacity:1; }
+  .env-letter .monogram span{ font-size:1.3rem; }
+  .env-letter .cover-names{
+    font-family:'Fraunces', serif; font-style:italic; font-weight:400;
+    font-size:1.35rem; color:var(--brown); margin:0;
+  }
+
+  /* pocket — bottom triangle sitting over the lower letter */
+  .env-pocket{
+    position:absolute; left:0; right:0; bottom:0; height:58%;
+    background:var(--cream-deep);
+    clip-path: polygon(0% 100%, 50% 22%, 100% 100%);
+    border-top:1px solid var(--line);
+    z-index:3;
+    transition: opacity 0.4s ease 1.3s;
+  }
+
+  /* flap — top triangle that folds open */
+  .env-flap{
+    position:absolute; left:0; right:0; top:0; height:58%;
+    background: linear-gradient(160deg, var(--cream-deep), var(--cream) 70%);
+    clip-path: polygon(0% 0%, 100% 0%, 50% 100%);
+    border-bottom:1px solid var(--line);
+    transform-origin: top center;
+    transform: rotateX(0deg);
+    transition: transform 0.9s cubic-bezier(.5,0,.25,1);
+    z-index:4;
+    backface-visibility:hidden;
+  }
+  .env-seal{
+    position:absolute; left:50%; top:58%; transform:translate(-50%,-50%) scale(1) rotate(0deg);
+    width:50px; height:50px; border-radius:50%;
+    background:var(--brown); color:var(--cream);
+    display:flex; align-items:center; justify-content:center;
+    box-shadow: 0 3px 8px rgba(60,42,30,0.4), inset 0 0 0 2px rgba(246,239,228,0.15);
+    z-index:5;
+    transition: transform 0.5s cubic-bezier(.36,.07,.19,.97), opacity 0.4s ease 0.25s;
+  }
+  .env-seal span{ font-family:'Fraunces', serif; font-style:italic; font-size:1.05rem; }
+
+  .env-wrap.cracking .env-seal{ transform:translate(-50%,-50%) scale(1.18) rotate(-6deg); }
+  .env-wrap.open .env-seal{ transform:translate(-50%,-50%) scale(0.3) rotate(-35deg); opacity:0; }
+
+  .env-wrap.open .env-flap{ transform: rotateX(-178deg); z-index:1; transition-delay:0.25s; }
+  .env-wrap.open .env-letter{
+    transform: translateY(-64%) scale(1.1) rotate(0deg);
+    box-shadow: 0 26px 50px rgba(60,42,30,0.2);
+    transition: transform 1.15s cubic-bezier(.22,1.28,.36,1) 0.65s, box-shadow 1.15s ease 0.65s;
+  }
+  .env-wrap.open .env-pocket{ opacity:0; transition: opacity 0.4s ease 1s; }
+
+  .cover-hint{
+    position:absolute; left:0; right:0; bottom:-3.2rem;
+    font-size:0.68rem; letter-spacing:0.3em; text-transform:uppercase;
+    color:var(--tan); text-align:center;
+    transition: opacity 0.4s ease;
+  }
+  .env-wrap.open ~ .cover-hint,
+  .env-wrap.open .cover-hint{ opacity:0; }
+
+  @media (prefers-reduced-motion: reduce){
+    .cover, .env-flap, .env-letter, .env-pocket, .env-seal{ transition:none; }
+  }
+</style>
+</head>
+<body class="locked">
+
+  <div class="cover" id="cover">
+    <div class="env-wrap" id="envelope">
+      <div class="env-stage">
+        <div class="env-back"></div>
+        <div class="env-letter">
+          <div class="monogram"><span>H&amp;A</span></div>
+          <div class="cover-names">Halimat &amp; Abiodun</div>
+        </div>
+        <div class="env-pocket"></div>
+        <div class="env-flap">
+          <div class="env-seal"><span>H&amp;A</span></div>
+        </div>
+      </div>
+      <div class="cover-hint">Tap to open</div>
+    </div>
+  </div>
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="monogram"><span>H&amp;A</span></div>
+    <div class="yoruba-greeting">Ẹ ku àbọ̀</div>
+    <div class="eyebrow">Together with our families</div>
+    <h1 class="display">Halimat <em>&amp;</em> Abiodun</h1>
+    <div class="hero-date">
+      <span>Saturday</span><span class="dot"></span><span>December 12</span><span class="dot"></span><span>2026</span>
+    </div>
+    <div class="hero-loc">We're getting married — join us as we celebrate at Sandton Gold Hotels, Lagos</div>
+    <div class="scroll-cue" aria-hidden="true"></div>
+  </section>
+
+  <!-- COUNTDOWN -->
+  <section class="countdown-section">
+    <div class="countdown" id="countdown">
+      <div class="unit"><div class="num" id="cd-days">00</div><div class="lab">Days</div></div>
+      <div class="sep">·</div>
+      <div class="unit"><div class="num" id="cd-hours">00</div><div class="lab">Hours</div></div>
+      <div class="sep">·</div>
+      <div class="unit"><div class="num" id="cd-mins">00</div><div class="lab">Minutes</div></div>
+      <div class="sep">·</div>
+      <div class="unit"><div class="num" id="cd-secs">00</div><div class="lab">Seconds</div></div>
+    </div>
+  </section>
+
+  <div class="divider"><div class="line"></div><div class="mark">✦</div><div class="line"></div></div>
+
+  <div class="adire-strip" aria-hidden="true"></div>
+
+  <!-- PROVERB -->
+  <section class="proverb-section">
+    <div class="wrap center">
+      <div class="eyebrow">A word passed down</div>
+      <p class="proverb-yo">"Àmójúkúrò ni í mú ẹ̀mí ìfẹ́ gùn."</p>
+      <p class="proverb-en">Willingness to overlook one another's faults is what makes love endure.</p>
+      <span class="proverb-note">— Yorùbá proverb</span>
+    </div>
+  </section>
+
+  <div class="adire-strip" aria-hidden="true"></div>
+
+  <!-- DETAILS -->
+  <section class="details" id="details">
+    <div class="wrap">
+      <div class="sec-head center">
+        <div class="eyebrow">Join us</div>
+        <h2>Wedding Details</h2>
+      </div>
+      <div class="detail-grid">
+        <div class="d-card">
+          <div class="eyebrow">Engagement Ceremony</div>
+          <h3>Sandton Gold Hotels</h3>
+          <p>10, Bank Road, Agbara Industrial Estate<br>Lagos–Badagry Expressway, Lagos<br>December 12, 2026 · 11:00 AM</p>
+        </div>
+        <div class="d-card">
+          <div class="eyebrow">Reception</div>
+          <h3>Sandton Gold Hotels</h3>
+          <p>10, Bank Road, Agbara Industrial Estate<br>Lagos–Badagry Expressway, Lagos<br>December 12, 2026 · 1:00 PM</p>
+        </div>
+        <div class="d-card full">
+          <div class="eyebrow">Dress code &amp; Aṣọ-ẹbí</div>
+          <h3>Brown, Ivory Cream &amp; Blush Pink</h3>
+          <p>We'd love for our guests to dress in tones from our wedding palette — shades of brown, ivory cream, and blush pink. Our aṣọ-ẹbí (family/celebration fabric) will be shared closer to the date for those who'd like to wear it.</p>
+          <span class="dress-chip">Brown · Ivory Cream · Blush Pink</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="divider"><div class="line"></div><div class="mark">✦</div><div class="line"></div></div>
+
+  <!-- RSVP -->
+  <section class="rsvp" id="rsvp">
+    <div class="wrap">
+      <div class="sec-head center">
+        <div class="eyebrow">Kindly respond</div>
+        <h2>RSVP</h2>
+        <p class="rsvp-contact">
+          <span class="who">Please confirm your attendance with <strong>Iyanu</strong></span>
+          <span class="links">
+            <a href="tel:+2348162042624">08162042624</a>
+            <span class="sep">·</span>
+            <a href="https://wa.me/2348162042624" target="_blank" rel="noopener">WhatsApp</a>
+          </span>
+          <span class="who" style="margin-top:0.8rem;">or <strong>Bisola</strong></span>
+          <span class="links">
+            <a href="tel:+2348060721301">08060721301</a>
+            <span class="sep">·</span>
+            <a href="https://wa.me/2348060721301" target="_blank" rel="noopener">WhatsApp</a>
+          </span>
+        </p>
+      </div>
+      <div class="rsvp-card">
+        <p class="rsvp-lead">Tap below to let us know if you'll be joining us — it only takes a minute.</p>
+        <a class="rsvp-btn" href="https://docs.google.com/forms/d/e/1FAIpQLSfW0Bll_QV7k_IQjHvaHaew_k7iLli6b15HRaCD7W0_5z6TJQ/viewform?usp=publish-editor" target="_blank" rel="noopener">Tap to RSVP</a>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="monogram"><span>H&amp;A</span></div>
+    <p class="line1">With love and gratitude</p>
+    <p class="line2">Halimat &amp; Abiodun · 12.12.2026</p>
+  </footer>
+
+<script>
+  // Countdown — update this date to your real wedding date
+  const weddingDate = new Date('2026-12-12T00:00:00');
+  function updateCountdown(){
+    const now = new Date();
+    let diff = weddingDate - now;
+    if(diff < 0) diff = 0;
+    const days = Math.floor(diff / (1000*60*60*24));
+    const hours = Math.floor((diff / (1000*60*60)) % 24);
+    const mins = Math.floor((diff / (1000*60)) % 60);
+    const secs = Math.floor((diff / 1000) % 60);
+    document.getElementById('cd-days').textContent = String(days).padStart(2,'0');
+    document.getElementById('cd-hours').textContent = String(hours).padStart(2,'0');
+    document.getElementById('cd-mins').textContent = String(mins).padStart(2,'0');
+    document.getElementById('cd-secs').textContent = String(secs).padStart(2,'0');
+  }
+  updateCountdown();
+  setInterval(updateCountdown, 1000);
+
+  // Envelope — tap to open: seal cracks, flap folds back, letter slides out, then the site is revealed
+  const cover = document.getElementById('cover');
+  const envelope = document.getElementById('envelope');
+  let opening = false;
+  cover.addEventListener('click', function(){
+    if(opening) return;
+    opening = true;
+    document.body.classList.remove('locked');
+    envelope.classList.add('cracking');
+    setTimeout(function(){
+      envelope.classList.add('open');
+    }, 220);
+    setTimeout(function(){
+      cover.classList.add('opened');
+    }, 2000);
+  });
+</script>
+
+</body>
+</html>
