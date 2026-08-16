@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Guest Check-In — Halimat &amp; Abiodun</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;1,9..144,400&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html5-qrcode/2.3.8/html5-qrcode.min.js"></script>
+<style>
+  :root{
+    --cream:#F6EFE4;
+    --cream-deep:#EFE4D3;
+    --brown:#3C2A1E;
+    --brown-soft:#6B5240;
+    --blush-deep:#D69C93;
+    --tan:#A9825A;
+    --line: rgba(60,42,30,0.18);
+    --success:#5C7A5A;
+    --success-bg:#E9F0E7;
+    --warn:#B8863B;
+    --warn-bg:#F6ECD9;
+    --error:#A24B3F;
+    --error-bg:#F5E4E0;
+  }
+  *{box-sizing:border-box; margin:0; padding:0;}
+  body{
+    background:var(--cream);
+    color:var(--brown);
+    font-family:'Jost', sans-serif;
+    font-weight:300;
+    min-height:100svh;
+    padding:5vh 5vw 4vh;
+  }
+  .wrap{ max-width:460px; margin:0 auto; }
+
+  header{ text-align:center; margin-bottom:1.8rem; }
+  .monogram{
+    width:56px; height:56px; margin:0 auto 0.8rem;
+    border:1px solid var(--tan); border-radius:50%;
+    display:flex; align-items:center; justify-content:center;
+  }
+  .monogram span{ font-family:'Fraunces', serif; font-style:italic; font-size:1rem; color:var(--brown-soft); }
+  h1{ font-family:'Fraunces', serif; font-style:italic; font-weight:400; font-size:1.5rem; }
+  .sub{ font-size:0.72rem; letter-spacing:0.2em; text-transform:uppercase; color:var(--tan); margin-top:0.4rem; }
+
+  .settings{
+    background:var(--cream-deep); border:1px solid var(--line);
+    padding:1rem 1.2rem; margin-bottom:1.4rem; font-size:0.85rem;
+  }
+  .settings summary{ cursor:pointer; font-size:0.78rem; letter-spacing:0.08em; text-transform:uppercase; color:var(--brown-soft); }
+  .settings input{
+    width:100%; margin-top:0.8rem; border:none; border-bottom:1px solid var(--tan);
+    background:transparent; padding:0.5rem 0.1rem; font-family:'Jost', sans-serif;
+    font-size:0.9rem; color:var(--brown); outline:none;
+  }
+  .settings button{
+    margin-top:0.8rem; padding:0.5rem 1rem; background:var(--brown); color:var(--cream);
+    border:none; font-size:0.75rem; letter-spacing:0.08em; text-transform:uppercase; cursor:pointer;
+  }
+  .settings .saved-note{ font-size:0.72rem; color:var(--success); margin-top:0.5rem; display:none; }
+  .settings .saved-note.show{ display:block; }
+
+  #reader{
+    width:100%; border:1px solid var(--tan); overflow:hidden; margin-bottom:1rem;
+    background:#000;
+  }
+
+  .scan-btn{
+    width:100%; padding:1rem; background:var(--brown); color:var(--cream);
+    border:none; font-family:'Jost', sans-serif; font-size:0.85rem; letter-spacing:0.16em;
+    text-transform:uppercase; cursor:pointer; margin-bottom:1rem;
+  }
+  .scan-btn.stop{ background:var(--error); }
+
+  .manual{ margin-bottom:1.5rem; }
+  .manual label{
+    display:block; font-size:0.72rem; letter-spacing:0.14em; text-transform:uppercase;
+    color:var(--brown-soft); margin-bottom:0.5rem;
+  }
+  .manual-row{ display:flex; gap:0.6rem; }
+  .manual-row input{
+    flex:1; border:none; border-bottom:1px solid var(--tan); background:transparent;
+    padding:0.6rem 0.1rem; font-family:'Jost', sans-serif; font-size:0.95rem; color:var(--brown); outline:none;
+  }
+  .manual-row button{
+    padding:0 1.2rem; background:var(--brown); color:var(--cream); border:none;
+    font-size:0.78rem; letter-spacing:0.08em; text-transform:uppercase; cursor:pointer;
+  }
+
+  #result{ display:none; padding:1.6rem; text-align:center; border:1px solid; }
+  #result.show{ display:block; }
+  #result.success{ background:var(--success-bg); border-color:var(--success); color:var(--success); }
+  #result.duplicate{ background:var(--warn-bg); border-color:var(--warn); color:var(--warn); }
+  #result.invalid{ background:var(--error-bg); border-color:var(--error); color:var(--error); }
+  #result .icon{ font-size:2.2rem; margin-bottom:0.4rem; }
+  #result .r-name{ font-family:'Fraunces', serif; font-style:italic; font-size:1.4rem; color:var(--brown); margin-bottom:0.2rem; }
+  #result .r-detail{ font-size:0.85rem; color:var(--brown-soft); }
+  #result .r-status{ font-size:0.72rem; letter-spacing:0.14em; text-transform:uppercase; margin-top:0.6rem; font-weight:500; }
+
+  .count{ text-align:center; font-size:0.78rem; color:var(--brown-soft); margin-top:1.6rem; }
+</style>
+</head>
+<body>
+
+  <div class="wrap">
+    <header>
+      <div class="monogram"><span>H&amp;A</span></div>
+      <h1>Guest Check-In</h1>
+      <div class="sub">December 12, 2026 · Sandton Gold Hotels</div>
+    </header>
+
+    <details class="settings" id="settingsPanel">
+      <summary>Scanner setup (once per device)</summary>
+      <label for="apiUrl">Google Apps Script Web App URL</label>
+      <input type="text" id="apiUrl" placeholder="Paste the URL from your Apps Script deployment">
+      <button id="saveUrlBtn">Save</button>
+      <div class="saved-note" id="savedNote">Saved ✓</div>
+    </details>
+
+    <div id="reader"></div>
+    <button class="scan-btn" id="scanToggle">Start Camera Scanner</button>
+
+    <div class="manual">
+      <label for="manualCode">Or enter code manually</label>
+      <div class="manual-row">
+        <input type="text" id="manualCode" placeholder="e.g. HA-14-B7X2">
+        <button id="manualBtn">Check In</button>
+      </div>
+    </div>
+
+    <div id="result">
+      <div class="icon" id="resultIcon"></div>
+      <div class="r-name" id="resultName"></div>
+      <div class="r-detail" id="resultDetail"></div>
+      <div class="r-status" id="resultStatus"></div>
+    </div>
+
+    <div class="count" id="sessionCount">0 guests checked in this session</div>
+  </div>
+
+<script>
+  let apiUrl = '';
+  let sessionCheckedIn = 0;
+  let html5QrCode = null;
+  let scanning = false;
+
+  function loadSavedUrl(){
+    try{
+      const saved = localStorage.getItem('checkin-api-url');
+      if(saved){
+        apiUrl = saved;
+        document.getElementById('apiUrl').value = apiUrl;
+      }
+    }catch(err){
+      // no saved url yet, or storage unavailable
+    }
+  }
+  loadSavedUrl();
+
+  document.getElementById('saveUrlBtn').addEventListener('click', function(){
+    const val = document.getElementById('apiUrl').value.trim();
+    if(!val) return;
+    apiUrl = val;
+    try{
+      localStorage.setItem('checkin-api-url', val);
+    }catch(err){
+      // storage unavailable — url will still work for this session
+    }
+    const note = document.getElementById('savedNote');
+    note.classList.add('show');
+    setTimeout(()=> note.classList.remove('show'), 2000);
+    document.getElementById('settingsPanel').removeAttribute('open');
+  });
+
+  async function verifyCode(code){
+    if(!apiUrl){
+      alert('Please paste your Apps Script Web App URL in "Scanner setup" first.');
+      document.getElementById('settingsPanel').setAttribute('open', true);
+      return;
+    }
+    try{
+      const res = await fetch(apiUrl + '?code=' + encodeURIComponent(code));
+      const data = await res.json();
+      showResult(data);
+    }catch(err){
+      showResult({ status:'invalid' });
+    }
+  }
+
+  function showResult(data){
+    const box = document.getElementById('result');
+    const icon = document.getElementById('resultIcon');
+    const name = document.getElementById('resultName');
+    const detail = document.getElementById('resultDetail');
+    const status = document.getElementById('resultStatus');
+
+    box.className = 'show ' + data.status;
+
+    if(data.status === 'success'){
+      icon.textContent = '✓';
+      name.textContent = data.name || 'Guest';
+      detail.textContent = (data.guests || 1) + ' guest(s)';
+      status.textContent = 'Checked in';
+      sessionCheckedIn++;
+      document.getElementById('sessionCount').textContent = sessionCheckedIn + ' guest' + (sessionCheckedIn === 1 ? '' : 's') + ' checked in this session';
+    } else if(data.status === 'duplicate'){
+      icon.textContent = '⚠';
+      name.textContent = data.name || 'Guest';
+      detail.textContent = 'Already checked in';
+      status.textContent = data.checkedInAt ? new Date(data.checkedInAt).toLocaleTimeString() : '';
+    } else {
+      icon.textContent = '✕';
+      name.textContent = 'Not recognized';
+      detail.textContent = 'This code isn\'t on the guest list';
+      status.textContent = 'Invalid';
+    }
+  }
+
+  // Manual entry
+  document.getElementById('manualBtn').addEventListener('click', function(){
+    const code = document.getElementById('manualCode').value.trim();
+    if(code){
+      verifyCode(code);
+      document.getElementById('manualCode').value = '';
+    }
+  });
+  document.getElementById('manualCode').addEventListener('keydown', function(e){
+    if(e.key === 'Enter') document.getElementById('manualBtn').click();
+  });
+
+  // Camera scanner
+  const toggleBtn = document.getElementById('scanToggle');
+  toggleBtn.addEventListener('click', async function(){
+    if(!scanning){
+      html5QrCode = new Html5Qrcode('reader');
+      try{
+        await html5QrCode.start(
+          { facingMode: 'environment' },
+          { fps: 10, qrbox: 220 },
+          function(decodedText){
+            verifyCode(decodedText);
+          }
+        );
+        scanning = true;
+        toggleBtn.textContent = 'Stop Camera Scanner';
+        toggleBtn.classList.add('stop');
+      }catch(err){
+        alert('Could not access camera. You can still use manual code entry below.');
+      }
+    } else {
+      await html5QrCode.stop();
+      html5QrCode.clear();
+      scanning = false;
+      toggleBtn.textContent = 'Start Camera Scanner';
+      toggleBtn.classList.remove('stop');
+    }
+  });
+</script>
+
+</body>
+</html>
