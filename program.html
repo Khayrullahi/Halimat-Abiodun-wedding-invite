@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Halimat & Abiodun – Traditional Wedding Programme</title>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700&family=Lora:ital@0;1&display=swap" rel="stylesheet">
+<style>
+  :root{--bg:#fbf5e6;--ink:#3b1a22;--burg:#6d1d2e;--gold:#b8893b;--card:#fffaf0;--line:#e6d7b8;--muted:#6b4b3e;color-scheme:light}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);font-family:'Lora',Georgia,serif;line-height:1.55}
+  header{text-align:center;padding:36px 16px 12px}
+  header h1{font-family:'Cinzel',Georgia,serif;font-size:clamp(28px,8vw,48px);margin:0;color:var(--burg);letter-spacing:2px}
+  header p{margin:6px 0;font-style:italic}
+  .meta{font-size:14px;color:var(--muted)}
+  .rule{width:120px;height:2px;background:var(--gold);margin:14px auto}
+  main{max-width:640px;margin:0 auto;padding:8px 16px 48px}
+  .step{background:var(--card);border:1px solid var(--line);border-left:5px solid var(--burg);border-radius:12px;padding:16px;margin:16px 0;box-shadow:0 2px 6px rgba(109,29,46,.08)}
+  .top{display:flex;align-items:center;gap:12px;margin-bottom:6px}
+  .num{flex:none;width:38px;height:38px;border-radius:50%;background:var(--burg);color:var(--bg);display:grid;place-items:center;font-family:'Cinzel',Georgia,serif;font-weight:700}
+  .step h2{font-family:'Cinzel',Georgia,serif;font-size:17px;margin:0;color:var(--burg);flex:1}
+  .time{font-size:13px;font-weight:700;color:var(--gold);white-space:nowrap}
+  .step p{margin:6px 0 0;font-size:15px}
+  .reception{border-left-color:var(--gold)}
+  .reception ul{list-style:none;margin:10px 0 0;padding:0}
+  .reception li{background:linear-gradient(90deg,rgba(184,137,59,.28),rgba(184,137,59,.10));border-left:4px solid var(--gold);border-radius:8px;padding:10px 14px;margin:8px 0;font-weight:700;color:var(--burg)}
+  footer{text-align:center;font-size:13px;color:var(--muted);padding:0 16px 32px}
+</style>
+</head>
+<body>
+<header>
+  <h1>Halimat &amp; Abiodun</h1>
+  <p>Traditional Wedding Ceremony</p>
+  <div class="rule"></div>
+  <div class="meta">December 12, 2026 · Sandton Gold Hotels, Agbara, Lagos</div>
+</header>
+
+<main id="list"></main>
+
+<footer>Ẹ káàbọ̀ – thank you for celebrating with us.</footer>
+
+<script>
+const steps = [
+  {t:"11:00 AM", h:"Family Entrances",
+   p:"Both families enter to the sound of dancing and talking drums as introductions are made."},
+  {t:"11:10 AM", h:"Proposal Letter",
+   p:"A letter written by the groom’s family, usually read by the head of the family, stating their son’s intentions for the bride, Halimat."},
+  {t:"11:20 AM", h:"Kika Letter",
+   p:"Oguntoyinbo Fathia, the bride’s cousin, comes forward to read the acceptance letter, the response to the proposal letter read earlier by the groom’s family."},
+  {t:"11:30 AM", h:"Groom’s Entrance",
+   p:"The groom, Abiodun, with his groomsmen, makes his entrance with their fila removed as a sign of respect to the bride’s family."},
+  {t:"11:40 AM", h:"Idobale (Prostrate)",
+   p:"The groom, supported by his groomsmen, prostrates on the floor as a sign of respect for the elders. This is how Abiodun pleads for the hand of Halimat."},
+  {t:"11:50 AM", h:"Bride Entrance",
+   p:"The bride, Halimat, enters accompanied by her bridesmaids and friends, ushered in with singing, dancing and great cheering."},
+  {t:"12:00 PM", h:"The Veil",
+   p:"The bride wears a veil that hides her face from everyone, signifying modesty. Once she reaches her family, she stands with her mother under the veil and is prayed for before going over to her in-laws."},
+  {t:"12:15 PM", h:"Placing of the Hat",
+   p:"Upon reaching her husband, the bride places the groom’s fila (cap) on his head to signify that the marriage proposal has been accepted and that his status has changed. The cap is tilted toward the bride to symbolise their togetherness."},
+  {t:"12:30 PM", h:"Eru Iyawo",
+   p:"A token of appreciation for the bride’s family, for raising her well. It is improper for the groom to take the bride from her family empty-handed. These are gifts for the family."},
+  {t:"12:45 PM", h:"Live Band",
+   p:"In Yoruba culture, a live band traditionally performs to entertain the couple and their guests through praise singing of the guests and celebrants. Notes are sprayed to show appreciation."},
+];
+const list = document.getElementById('list');
+steps.forEach((s,i)=>{
+  list.insertAdjacentHTML('beforeend',
+   `<section class="step"><div class="top"><div class="num">${i+1}</div><h2>${s.h}</h2><span class="time">${s.t}</span></div><p>${s.p}</p></section>`);
+});
+list.insertAdjacentHTML('beforeend',
+ `<section class="step reception"><div class="top"><div class="num">★</div><h2>Reception</h2><span class="time">1:00 PM</span></div><ul><li>Opening prayer</li><li>Alaga iduro</li><li>Menu</li></ul></section>`);
+</script>
+</body>
+</html>
